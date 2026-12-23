@@ -1,6 +1,6 @@
 # Lua Telemetry SCRIPT - MT12
 
-<b>  Version a jour: 30/09/2026  </b><br><br>
+<b>  Version a jour: 23/12/2026  </b><br><br>
 
 Main Telemetry script for the MT12 <br>
 With EdgeTX 2.11 Firmware to Flash (MT12 and receiver ER6G) <br>
@@ -13,7 +13,7 @@ With ESP32 S3 firmware and GERBER files <br><br>
 - Telem ratio : 1/2<br>
 - Power : dynamic avec max 250mw <br><br>
 
-![ER6](FIRMWARE/ELRS%203.5.2%20JG%20wide%20servo/Config-ER6.JPG) <br><br>
+![ER6](Config-ER6.JPG) <br><br>
 
 ### HARDWARE
 - Gps for auto lap timer <br>
@@ -69,6 +69,14 @@ Channels viewer <br>
 ## *NOTE*
 
 ![Main screen](39.png) <br>  <br><br>
+
+## *REGLAGE ESC*
+
+![Main screen](50.png) <br>  <br><br>
+
+## *MODEL SELECT*
+
+![Main screen](51.png) <br>  <br><br>
 
 # *ESP32 S3*
 
