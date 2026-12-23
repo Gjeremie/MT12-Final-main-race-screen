@@ -13,7 +13,7 @@ function shared.run(event)
 ---- touche bascule entre ecran -----------------
  if event == EVT_VIRTUAL_NEXT_PAGE then -- bouton menu 
  playTone(1200, 120,5) -- play tone
-    shared.changeScreen(6)
+    shared.changeScreen(13)
   end
    if event == EVT_VIRTUAL_PREV_PAGE then -- bouton menu 
  playTone(1200, 120,5) -- play tone
@@ -143,17 +143,6 @@ end
 
 
 
-if rot == 8 then -- PAGE   
-	lcd.drawText(1, 1, "PAGE 5: LOG Viewer                        " , 0+INVERS) -- TITRE  
-  
-  
-    lcd.drawText(1, 11, "Toujours avoir mini 1 fichier" , SMLSIZE) -- texte fond noir
-	 lcd.drawText(1, 20, "Log CSV par model pour " , SMLSIZE) -- texte fond noir
-	  lcd.drawText(1, 29, "eviter BUG" , SMLSIZE) -- texte fond noir
-	lcd.drawText(1, 46, "Nom de model avec maxi 3" , SMLSIZE) -- texte fond noir
-	lcd.drawText(1, 55, "caracteres" , SMLSIZE) -- texte fond noir
-
-end  
 
 
 
@@ -161,9 +150,8 @@ end
 
 
 
-
-if rot == 9 then -- PAGE 	  
-	lcd.drawText(1, 1, "PAGE 6: configuration 1                   " , 0+INVERS) -- TITRE  
+if rot == 8 then -- PAGE 	  
+	lcd.drawText(1, 1, "PAGE 5: configuration 1                   " , 0+INVERS) -- TITRE  
   
   
     lcd.drawText(1, 11, "Thr Speed point" , SMLSIZE+INVERS) -- texte fond noir
@@ -180,8 +168,8 @@ lcd.drawText(1, 47, "pour appliquer / relacher" , SMLSIZE)
 lcd.drawText(1, 56, "Drag brake    0 = immediat" , SMLSIZE) 
 end  
 
-if rot == 10 then -- PAGE 	  
-	lcd.drawText(1, 1, "PAGE 6: configuration 2                   " , 0+INVERS) -- TITRE  
+if rot == 9 then -- PAGE 	  
+	lcd.drawText(1, 1, "PAGE 5: configuration 2                   " , 0+INVERS) -- TITRE  
   
   
     lcd.drawText(1, 11, "LIMITEUR DR Bouton" , SMLSIZE+INVERS) -- texte fond noir
@@ -198,8 +186,8 @@ lcd.drawText(1, 56, "de courbe St", SMLSIZE)
 end  
 
 
-if rot == 11 then -- PAGE 	  
-	lcd.drawText(1, 1, "PAGE 6: configuration 3                   " , 0+INVERS) -- TITRE  
+if rot == 10 then -- PAGE 	  
+	lcd.drawText(1, 1, "PAGE 5: configuration 3                   " , 0+INVERS) -- TITRE  
   
   
     lcd.drawText(1, 11, "Reglage Rapide" , SMLSIZE+INVERS) -- texte fond noir
@@ -214,8 +202,8 @@ lcd.drawText(1, 47, "non linearite palonier servo" , SMLSIZE)
 end  
 
 
-if rot == 12 then -- PAGE 	  
-	lcd.drawText(1, 1, "PAGE 6: configuration 4                   " , 0+INVERS) -- TITRE  
+if rot == 11 then -- PAGE 	  
+	lcd.drawText(1, 1, "PAGE 5: configuration 4                   " , 0+INVERS) -- TITRE  
   
       lcd.drawText(1, 11, "Courbe Th" , SMLSIZE+INVERS) -- texte fond noir
 lcd.drawText(lcd.getLastPos(), 11, " Courbe & gachette" , SMLSIZE) 
@@ -231,6 +219,23 @@ lcd.drawText(1, 56, "de charge lipo (Std: 3710)" , SMLSIZE)
 
 
 end  
+
+if rot == 12 then -- PAGE   
+	lcd.drawText(1, 1, "PAGE 6: LOG Viewer                        " , 0+INVERS) -- TITRE  
+  
+  
+    lcd.drawText(1, 11, "Toujours avoir mini 1 fichier" , SMLSIZE) -- texte fond noir
+	 lcd.drawText(1, 20, "Log CSV par model pour " , SMLSIZE) -- texte fond noir
+	  lcd.drawText(1, 29, "eviter BUG" , SMLSIZE) -- texte fond noir
+	lcd.drawText(1, 46, "Nom de model avec maxi 3" , SMLSIZE) -- texte fond noir
+	lcd.drawText(1, 55, "caracteres" , SMLSIZE) -- texte fond noir
+
+end  
+
+
+
+
+
 
 if rot == 13 then -- PAGE 	  
 	lcd.drawText(1, 1, "NOTE: parametre MDL                   " , 0+INVERS) -- TITRE  

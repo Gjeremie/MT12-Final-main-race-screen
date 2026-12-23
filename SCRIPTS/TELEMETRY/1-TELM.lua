@@ -17,8 +17,9 @@ shared.screens = {
   "/SCRIPTS/TELEMETRY/1-M7.lua", -- screen 9
   "/SCRIPTS/TELEMETRY/1-M8.lua", -- screen 10
   "/SCRIPTS/TELEMETRY/1-M9.lua", -- screen 11
-  "/SCRIPTS/TELEMETRY/1-M72.lua" -- screen 12
-  
+  "/SCRIPTS/TELEMETRY/1-M72.lua", -- screen 12
+    "/SCRIPTS/TELEMETRY/1-M91.lua", -- screen 13
+	    "/SCRIPTS/TELEMETRY/1-M10.lua" -- screen 14
 }
 
 

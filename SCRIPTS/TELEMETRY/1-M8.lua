@@ -10,7 +10,7 @@ function shared.run(event)
 ---- touche bascule entre ecran -----------------
  if event == EVT_VIRTUAL_NEXT_PAGE then -- bouton menu 
  playTone(1200, 120,5) -- play tone
-    shared.changeScreen(6)
+    shared.changeScreen(13)
   end
    if event == EVT_VIRTUAL_PREV_PAGE then -- bouton menu 
  playTone(1200, 120,5) -- play tone

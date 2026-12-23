@@ -18,7 +18,7 @@ le rate 500 sans D ou F est le mode le moins sensible aux interférences (car Lo
 F1000 (2ms au lieu de 1ms donc négligeable)
 
 Switch mode wide pour avoir ch1 a ch4 a pleine resolution(1024 pos) et rapidité (500hz)
-et ch 6 a 12 a 128 position et moins rapide
+et ch 6 a 12 a 64 position et moins rapide
 
 telem ratio 1/2 = telemetrie transmise toute les 4 ms (250Hz)
 

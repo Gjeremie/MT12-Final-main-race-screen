@@ -58,7 +58,7 @@ function shared.run(event)
 ---- touche bascule entre ecran -----------------
  if event == EVT_VIRTUAL_NEXT_PAGE  then 
     playTone(1200, 120,5)
-    shared.changeScreen(6)
+    shared.changeScreen(17)
  end
 
  if event == EVT_VIRTUAL_PREV_PAGE   then 
@@ -117,5 +117,5 @@ function shared.run(event)
     end
 
 -- page:
-lcd.drawNumber(118, 56, 10, 0+INVERS)
+lcd.drawNumber(118, 56, 11, 0+INVERS)
 end

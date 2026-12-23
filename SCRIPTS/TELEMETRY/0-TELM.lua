@@ -21,7 +21,9 @@ shared.screens = {
   "/SCRIPTS/TELEMETRY/0-M13.lua", -- screen 13
   "/SCRIPTS/TELEMETRY/0-M71.lua", -- screen 14
   "/SCRIPTS/TELEMETRY/0-M72.lua", -- screen 15
-  "/SCRIPTS/TELEMETRY/0-M91.lua" --  screen 16
+  "/SCRIPTS/TELEMETRY/0-M91.lua", --  screen 16
+  "/SCRIPTS/TELEMETRY/0-M10.lua", --  screen 17
+    "/SCRIPTS/TELEMETRY/0-M73.lua" --  screen 18
 }
 
 
@@ -190,7 +192,23 @@ x = tonumber(x)
 end
 
 
+-- AJOUT : remet les lignes de mixage CH11 / CH6 / CH12 a leur valeur d'origine au lancement
+-- (au cas ou la radio a ete eteinte pendant une modification dans 0-M6 ou 0-M73)
+local function mixOrigine(ch, offset) -- ch : 5 = channel 6, 10 = channel 11, 11 = channel 12
+	if model.getMix(ch, 1).offset ~= offset then
+		local tab = model.getMix(ch, 0) -- copier ligne 1
+		tab.multiplex = 2 -- remplacer channel
+		tab.offset = offset
+		model.deleteMix(ch, 1) -- suppr ligne 2
+		model.insertMix(ch, 1, tab) -- coller dans ligne 2
+	end
+end
+
 local function init()
+
+	mixOrigine(10, 100) -- AJOUT : channel 11 (en premier : stoppe une ecriture coeff / moyenne)
+	mixOrigine(5, 40)  -- AJOUT : channel 6  (ESC en pilotage)
+	mixOrigine(11, 90) -- AJOUT : channel 12
 
 -- recup pos gps origine pour calcul distance gps avec ligne depart
 
@@ -803,7 +821,7 @@ end
 	   lon = (lon - shared.lonO)  * 67 // 100 -- coeff car difference entre latitude et longitude degré sur terre
 	   lat = (lat - shared.latO)
 
-	lat1 = math.floor((( math.max(math.abs(lat1), math.abs(lon)) + math.min(math.abs(lat1), math.abs(lon1)) ) //2 )*111/100 )-- approximation de la distance sans utiliser pythagore et conversion en cm pour secteur 1
+	lat1 = math.floor((( math.max(math.abs(lat1), math.abs(lon1)) + math.min(math.abs(lat1), math.abs(lon1)) ) //2 )*111/100 )-- approximation de la distance sans utiliser pythagore et conversion en cm pour secteur 1
 
 		
 	lat = math.floor((( math.max(math.abs(lat), math.abs(lon)) + math.min(math.abs(lat), math.abs(lon)) ) //2 )*111/100 )-- approximation de la distance sans utiliser pythagore et conversion en cm

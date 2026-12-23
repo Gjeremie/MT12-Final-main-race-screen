@@ -1,4 +1,4 @@
-checksum: 50486
+checksum: 18796
 manuallyEdited: 0
 timezoneMinutes: 0
 ppmunit: 0
@@ -57,7 +57,7 @@ trainer:
          srcChn: 0
          mode: REPL
          studWeight: 100
-view: 36
+view: 51
 fai: 0
 beepMode: mode_all
 alarmsFlash: 1
@@ -84,7 +84,7 @@ speakerVolume: 23
 vBatMin: 64
 vBatMax: 84
 backlightBright: 50
-globalTimer: 315960
+globalTimer: 378215
 bluetoothBaudrate: 0
 bluetoothMode: OFF
 countryCode: 0
@@ -99,7 +99,7 @@ ttsLanguage: "fr"
 uiLanguage: "en"
 beepVolume: 3
 wavVolume: 4
-varioVolume: 2
+varioVolume: 4
 backgroundVolume: 4
 varioPitch: -150
 varioRange: -600
@@ -163,6 +163,6 @@ modelCustomScriptsDisabled: 0
 modelTelemetryDisabled: 0
 disableTrainerPoweroffAlarm: 0
 disablePwrOnOffHaptic: 0
-modelQuickSelect: 0
+modelQuickSelect: 1
 invertLCD: 0
 pwrOffIfInactive: 0

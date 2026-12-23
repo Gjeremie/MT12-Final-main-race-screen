@@ -17,7 +17,7 @@ function shared.run(event)
   end
    if event == EVT_VIRTUAL_PREV_PAGE then -- bouton menu 
  playTone(1200, 120,5) -- play tone
-    shared.changeScreen(15)
+    shared.changeScreen(18)
   end
   
  if event == EVT_VIRTUAL_MENU_LONG then -- bouton menu 
@@ -72,7 +72,7 @@ lcd.drawText(1, 1, "PAGE 1: accueil 2                   " , 0+INVERS) -- TITRE
 lcd.drawText(1, 11, "MOD ST.BR" , SMLSIZE+INVERS) -- texte fond noir
 lcd.drawText(lcd.getLastPos(), 11, " Reglage ratio BR:" , SMLSIZE) 
 lcd.drawText(1, 20, "Force du Frein Arr" , SMLSIZE) 
-lcd.drawText(1, 29, "& si volantben rotation:" , SMLSIZE) 
+lcd.drawText(1, 29, "& si volant en rotation:" , SMLSIZE) 
 lcd.drawText(1, 38, "reglage Expo St" , SMLSIZE) 
 end  
   
@@ -303,6 +303,6 @@ end
   
   
   -- page:
-lcd.drawNumber(123, 56,"9", 0+INVERS) -- texte numero page
+lcd.drawNumber(118, 56,"10", 0+INVERS) -- texte numero page
 
 end

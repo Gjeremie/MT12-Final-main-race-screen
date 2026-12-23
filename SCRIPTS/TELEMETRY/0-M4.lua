@@ -274,7 +274,7 @@ end
 			tab.weight = 100 --      weight 100
 			model.insertInput(13, 0,tab) -- inserer en ligne 1
 		end
-    shared.changeScreen(16)
+    shared.changeScreen(17)
   end
   
  if event == EVT_VIRTUAL_MENU_LONG  and modif == 0 then -- bouton menu 

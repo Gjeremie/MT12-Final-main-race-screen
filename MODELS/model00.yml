@@ -373,7 +373,7 @@ mixData:
    name: "Arm"
  -
    destCh: 5
-   srcRaw: "I29"
+   srcRaw: "MIN"
    carryTrim: 1
    mixWarn: 0
    mltpx: ADD
@@ -381,7 +381,24 @@ mixData:
    speedPrec: 0
    flightModes: 000000000
    weight: 100
-   offset: 0
+   offset: 100
+   swtch: "NONE"
+   delayUp: 0
+   delayDown: 0
+   speedUp: 0
+   speedDown: 0
+   name: ""
+ -
+   destCh: 5
+   srcRaw: "MIN"
+   carryTrim: 1
+   mixWarn: 0
+   mltpx: REPL
+   delayPrec: 0
+   speedPrec: 0
+   flightModes: 000000000
+   weight: 100
+   offset: 40
    swtch: "NONE"
    delayUp: 0
    delayDown: 0
@@ -657,7 +674,7 @@ mixData:
    speedPrec: 0
    flightModes: 000000000
    weight: 100
-   offset: 40
+   offset: 100
    swtch: "NONE"
    delayUp: 0
    delayDown: 0
@@ -1191,7 +1208,7 @@ limitData:
       name: ""
    2:
       min: 0
-      max: -240
+      max: -410
       ppmCenter: -500
       offset: 0
       symetrical: 1
@@ -2010,7 +2027,7 @@ points:
    48:
       val: 90
    49:
-      val: 80
+      val: 85
    50:
       val: 100
    51:
@@ -2816,7 +2833,7 @@ logicalSw:
       duration: 0
    58:
       func: FUNC_VNEG
-      def: "tele(10),3600"
+      def: "tele(10),3550"
       andsw: "L32"
       lsPersist: 0
       lsState: 0
@@ -3103,7 +3120,7 @@ flightModeData:
          3:
             val: 21
          4:
-            val: -5
+            val: -12
          5:
             val: 75
          6:
@@ -3165,13 +3182,13 @@ flightModeData:
       fadeOut: 0
       gvars: 
          0:
-            val: 87
+            val: 92
          1:
             val: 300
          2:
-            val: 94
+            val: 88
          3:
-            val: 35
+            val: 42
          5:
             val: 85
          6:

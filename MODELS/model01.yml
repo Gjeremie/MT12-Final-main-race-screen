@@ -1,4 +1,4 @@
-semver: 2.11.2
+semver: 3.0.0
 header: 
    name: "1-GLR"
 timers: 
@@ -437,7 +437,7 @@ mixData:
    delayPrec: 0
    speedPrec: 0
    flightModes: 000000000
-   weight: 144
+   weight: 142
    offset: 0
    swtch: "NONE"
    curve: 
@@ -657,7 +657,7 @@ mixData:
    speedPrec: 0
    flightModes: 000000000
    weight: 100
-   offset: 40
+   offset: 30
    swtch: "NONE"
    delayUp: 0
    delayDown: 0
@@ -1777,7 +1777,7 @@ curves:
    4:
       type: 0
       smooth: 0
-      points: -1
+      points: 0
       name: "Var"
    5:
       type: 1
@@ -1962,7 +1962,7 @@ points:
    48:
       val: 90
    49:
-      val: 76
+      val: 62
    50:
       val: 100
    51:
@@ -1972,311 +1972,311 @@ points:
    53:
       val: 100
    54:
-      val: 90
+      val: 100
    55:
-      val: 85
+      val: 90
    56:
       val: 85
    57:
-      val: 90
+      val: 85
    58:
-      val: 100
+      val: 90
    59:
-      val: -80
-   60:
-      val: -20
-   61:
-      val: 20
-   62:
-      val: 80
-   70:
       val: 100
+   60:
+      val: -80
+   61:
+      val: -20
+   62:
+      val: 20
+   63:
+      val: 80
    71:
       val: 100
    72:
-      val: 6
+      val: 100
    73:
+      val: 6
+   74:
       val: 7
-   79:
-      val: -100
    80:
-      val: -79
+      val: -100
    81:
-      val: -57
+      val: -79
    82:
+      val: -57
+   83:
       val: -35
-   85:
-      val: -75
    86:
-      val: -50
+      val: -75
    87:
+      val: -50
+   88:
       val: -25
-   89:
+   90:
       val: -30
-   91:
+   92:
       val: 30
-   94:
-      val: 20
    95:
       val: 20
    96:
-      val: 40
+      val: 20
    97:
       val: 40
    98:
-      val: 60
+      val: 40
    99:
       val: 60
    100:
-      val: 80
+      val: 60
    101:
       val: 80
    102:
-      val: 100
+      val: 80
    103:
       val: 100
    104:
-      val: 10
+      val: 100
    105:
       val: 10
    106:
-      val: 30
+      val: 10
    107:
       val: 30
    108:
-      val: 50
+      val: 30
    109:
       val: 50
    110:
-      val: 70
+      val: 50
    111:
       val: 70
    112:
-      val: 90
+      val: 70
    113:
       val: 90
-   120:
-      val: 25
+   114:
+      val: 90
    121:
-      val: 50
-   122:
       val: 25
-   131:
-      val: 40
+   122:
+      val: 50
+   123:
+      val: 25
    132:
-      val: 70
+      val: 40
    133:
-      val: 100
+      val: 70
    134:
       val: 100
    135:
-      val: 70
-   136:
-      val: -6
-   137:
-      val: -5
-   138:
-      val: 5
-   139:
-      val: 10
-   140:
-      val: 50
-   141:
       val: 100
+   136:
+      val: 70
+   137:
+      val: -6
+   138:
+      val: -5
+   139:
+      val: 5
+   140:
+      val: 10
+   141:
+      val: 50
    142:
       val: 100
    143:
-      val: 50
+      val: 100
    144:
-      val: -6
+      val: 50
    145:
-      val: -5
+      val: -6
    146:
+      val: -5
+   147:
       val: 5
-   152:
-      val: 10
    153:
       val: 10
    154:
-      val: 20
+      val: 10
    155:
       val: 20
    156:
-      val: 30
+      val: 20
    157:
       val: 30
    158:
-      val: 40
+      val: 30
    159:
       val: 40
    160:
-      val: 50
+      val: 40
    161:
       val: 50
    162:
-      val: 60
+      val: 50
    163:
       val: 60
    164:
-      val: 9
+      val: 60
    165:
-      val: 10
+      val: 9
    166:
-      val: 22
-   167:
-      val: 23
-   168:
-      val: 29
-   169:
-      val: 30
-   170:
-      val: 40
-   171:
-      val: 45
-   172:
-      val: 64
-   173:
-      val: 82
-   174:
       val: 10
+   167:
+      val: 22
+   168:
+      val: 23
+   169:
+      val: 29
+   170:
+      val: 30
+   171:
+      val: 40
+   172:
+      val: 45
+   173:
+      val: 64
+   174:
+      val: 82
    175:
       val: 10
    176:
-      val: 20
+      val: 10
    177:
       val: 20
    178:
-      val: 30
+      val: 20
    179:
       val: 30
    180:
-      val: 40
+      val: 30
    181:
       val: 40
    182:
-      val: 80
+      val: 40
    183:
       val: 80
    184:
-      val: 60
+      val: 80
    185:
       val: 60
    186:
-      val: 9
+      val: 60
    187:
-      val: 10
+      val: 9
    188:
-      val: 22
+      val: 10
    189:
-      val: 23
+      val: 22
    190:
-      val: 29
+      val: 23
    191:
-      val: 30
+      val: 29
    192:
-      val: 40
+      val: 30
    193:
-      val: 45
+      val: 40
    194:
-      val: 64
+      val: 45
    195:
-      val: 82
+      val: 64
    196:
+      val: 82
+   197:
       val: -100
-   200:
-      val: 100
    201:
+      val: 100
+   202:
       val: -4
-   203:
+   204:
       val: 4
-   211:
-      val: -100
    212:
       val: -100
    213:
-      val: 6
+      val: -100
    214:
       val: 6
    215:
+      val: 6
+   216:
       val: -100
-   218:
-      val: 100
    219:
-      val: -10
+      val: 100
    220:
-      val: 5
+      val: -10
    221:
-      val: -100
+      val: 5
    222:
       val: -100
    223:
-      val: -25
+      val: -100
    224:
       val: -25
-   227:
-      val: -90
+   225:
+      val: -25
    228:
-      val: -45
+      val: -90
    229:
+      val: -45
+   230:
       val: -6
-   231:
-      val: 100
    232:
       val: 100
    233:
-      val: 25
+      val: 100
    234:
       val: 25
    235:
-      val: 6
+      val: 25
    236:
       val: 6
-   239:
-      val: 100
+   237:
+      val: 6
    240:
       val: 100
    241:
-      val: 22
+      val: 100
    242:
-      val: -38
+      val: 22
    243:
-      val: -64
+      val: -38
    244:
-      val: -80
+      val: -64
    245:
+      val: -80
+   246:
       val: -86
-   247:
-      val: 9
    248:
-      val: 23
+      val: 9
    249:
-      val: 40
+      val: 23
    250:
-      val: 70
+      val: 40
    251:
-      val: -56
+      val: 70
    252:
       val: -56
    253:
-      val: -49
+      val: -56
    254:
-      val: -38
+      val: -49
    255:
-      val: -13
+      val: -38
    256:
-      val: 24
+      val: -13
    257:
       val: 24
-   259:
-      val: 25
+   258:
+      val: 24
    260:
-      val: 49
+      val: 25
    261:
-      val: 67
+      val: 49
    262:
-      val: 75
+      val: 67
    263:
-      val: 100
+      val: 75
    264:
       val: 100
    265:
@@ -2284,20 +2284,22 @@ points:
    266:
       val: 100
    267:
-      val: -100
+      val: 100
    268:
       val: -100
    269:
-      val: 100
+      val: -100
    270:
       val: 100
    271:
-      val: -49
+      val: 100
    272:
       val: -49
    273:
-      val: 49
+      val: -49
    274:
+      val: 49
+   275:
       val: 49
 logicalSw: 
    0:
@@ -2382,7 +2384,7 @@ logicalSw:
       duration: 0
    12:
       func: FUNC_VEQUAL
-      def: "ls(35),5"
+      def: "ls(35),1"
       andsw: "!L34"
       lsPersist: 0
       lsState: 0
@@ -2542,11 +2544,11 @@ logicalSw:
       duration: 0
    32:
       func: FUNC_VPOS
-      def: "ch(6),40"
+      def: "ch(6),1"
       andsw: "NONE"
       lsPersist: 0
       lsState: 0
-      delay: 2
+      delay: 1
       duration: 0
    33:
       func: FUNC_VALMOSTEQUAL
@@ -2554,7 +2556,7 @@ logicalSw:
       andsw: "!L11"
       lsPersist: 0
       lsState: 1
-      delay: 15
+      delay: 1
       duration: 0
    34:
       func: FUNC_VNEG
@@ -2562,7 +2564,7 @@ logicalSw:
       andsw: "NONE"
       lsPersist: 0
       lsState: 0
-      delay: 0
+      delay: 1
       duration: 0
    36:
       func: FUNC_VALMOSTEQUAL
@@ -2852,27 +2854,27 @@ customFn:
    19:
       swtch: "L18"
       func: PLAY_TRACK
-      def: "fm-1,0,1x"
+      def: "fm1-1,1,1x"
    20:
       swtch: "FM1"
       func: PLAY_TRACK
-      def: "fm-2,0,1x"
+      def: "fm1-2,1,1x"
    21:
       swtch: "FM2"
       func: PLAY_TRACK
-      def: "fm-3,0,1x"
+      def: "fm1-3,1,1x"
    22:
       swtch: "FM3"
       func: PLAY_TRACK
-      def: "fm-4,0,1x"
+      def: "fm1-4,1,1x"
    23:
       swtch: "FM4"
       func: PLAY_TRACK
-      def: "fm-5,0,1x"
+      def: "fm1-5,1,1x"
    24:
       swtch: "FM5"
       func: PLAY_TRACK
-      def: "fm-6,0,1x"
+      def: "fm1-6,1,1x"
    25:
       swtch: "L56"
       func: PLAY_SOUND
@@ -2969,6 +2971,14 @@ customFn:
       swtch: "!L61"
       func: PLAY_TRACK
       def: "telemko,1,!1x"
+   55:
+      swtch: "ON"
+      func: VARIO
+      def: "0"
+   56:
+      swtch: "ON"
+      func: PLAY_SCRIPT
+      def: "SonRPM,1,On"
 flightModeData: 
    0:
       trim: 
@@ -3030,17 +3040,17 @@ flightModeData:
       fadeOut: 0
       gvars: 
          0:
-            val: 90
+            val: 65
          1:
             val: 0
          2:
-            val: 88
+            val: 100
          3:
             val: 21
          5:
             val: 85
          6:
-            val: 6
+            val: 25
          8:
             val: 2
    2:
@@ -3294,12 +3304,12 @@ gvars:
       prec: 0
       unit: 1
 varioData: 
-   source: none
+   source: 29
    centerSilent: 1
-   centerMax: 0
-   centerMin: 0
-   min: 0
-   max: 0
+   centerMax: 5
+   centerMin: -5
+   min: -75
+   max: 75
 rssiSource: none
 rfAlarms: 
    warning: 45
@@ -3899,6 +3909,25 @@ telemetrySensors:
          custom: 
             ratio: 12750
             offset: -20
+   29:
+      id1: 
+         id: 38
+      id2: 
+         instance: 0
+      label: "son"
+      subId: 0
+      type: TYPE_CUSTOM
+      unit: 5
+      prec: 2
+      autoOffset: 0
+      filter: 0
+      logs: 0
+      persistent: 0
+      onlyPositive: 0
+      cfg: 
+         custom: 
+            ratio: 0
+            offset: 0
 screens: 
    0:
       type: SCRIPT

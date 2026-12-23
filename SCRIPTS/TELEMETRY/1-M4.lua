@@ -257,7 +257,7 @@ end
   end
    if event == EVT_VIRTUAL_PREV_PAGE and modif == 0  then -- bouton menu 
  playTone(1200, 120,5) -- play tone
-    shared.changeScreen(10)
+    shared.changeScreen(14)
   end
   
  if event == EVT_VIRTUAL_MENU_LONG and modif == 0  then -- bouton menu 
