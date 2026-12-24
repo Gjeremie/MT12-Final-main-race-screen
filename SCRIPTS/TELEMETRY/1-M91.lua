@@ -117,5 +117,5 @@ function shared.run(event)
     end
 
 -- page:
-lcd.drawNumber(123, 56, 9, 0+INVERS)
+lcd.drawNumber(118, 56, 10, 0+INVERS)
 end

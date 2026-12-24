@@ -522,7 +522,7 @@ Thr = getValue('ch2')  -- valeur  channel 2 (throttle)
 Rbr = getValue('ch4')  -- valeur  channel 4 (frein arr magnetique) 
 St = getValue('ch1')  -- valeur  channel 1 (steering) 
 gaz = getValue('ch7') -- valeur channel 7 gaz brute
-vol = getValue('ch6') -- valeur channel 6 volant brute
+vol = getValue('input30') -- valeur channel 6 volant brute
 
 sa = getValue('sa')  -- valeur  switch sa
 

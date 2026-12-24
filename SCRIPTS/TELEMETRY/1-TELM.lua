@@ -19,7 +19,8 @@ shared.screens = {
   "/SCRIPTS/TELEMETRY/1-M9.lua", -- screen 11
   "/SCRIPTS/TELEMETRY/1-M72.lua", -- screen 12
     "/SCRIPTS/TELEMETRY/1-M91.lua", -- screen 13
-	    "/SCRIPTS/TELEMETRY/1-M10.lua" -- screen 14
+	    "/SCRIPTS/TELEMETRY/1-M10.lua", -- screen 14
+		 "/SCRIPTS/TELEMETRY/1-M73.lua" -- screen 15
 }
 
 
@@ -159,7 +160,20 @@ x = tonumber(x)
 end
 
 
+local function mixOrigine(ch, offset) -- ch : 5 = channel 6, 11 = channel 12
+	if model.getMix(ch, 1).offset ~= offset then
+		local tab = model.getMix(ch, 0) -- copier ligne 1
+		tab.multiplex = 2 -- remplacer channel
+		tab.offset = offset
+		model.deleteMix(ch, 1) -- suppr ligne 2
+		model.insertMix(ch, 1, tab) -- coller dans ligne 2
+	end
+end
+
 local function init()
+
+	mixOrigine(5, 30)   -- AJOUT : channel 6  (ESC en pilotage)
+	mixOrigine(11, 150) -- AJOUT : channel 12
 
 -- recup pos gps origine pour calcul distance gps avec ligne depart
 

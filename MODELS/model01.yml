@@ -373,7 +373,7 @@ mixData:
    name: "Arm"
  -
    destCh: 5
-   srcRaw: "I29"
+   srcRaw: "MIN"
    carryTrim: 1
    mixWarn: 0
    mltpx: ADD
@@ -381,7 +381,24 @@ mixData:
    speedPrec: 0
    flightModes: 000000000
    weight: 100
-   offset: 0
+   offset: 100
+   swtch: "NONE"
+   delayUp: 0
+   delayDown: 0
+   speedUp: 0
+   speedDown: 0
+   name: ""
+ -
+   destCh: 5
+   srcRaw: "MIN"
+   carryTrim: 1
+   mixWarn: 0
+   mltpx: REPL
+   delayPrec: 0
+   speedPrec: 0
+   flightModes: 000000000
+   weight: 100
+   offset: 30
    swtch: "NONE"
    delayUp: 0
    delayDown: 0
@@ -1962,7 +1979,7 @@ points:
    48:
       val: 90
    49:
-      val: 62
+      val: 61
    50:
       val: 100
    51:
@@ -2560,7 +2577,7 @@ logicalSw:
       duration: 0
    34:
       func: FUNC_VNEG
-      def: "ch(5),-1"
+      def: "I29,-1"
       andsw: "NONE"
       lsPersist: 0
       lsState: 0

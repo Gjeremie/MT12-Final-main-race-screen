@@ -14,7 +14,7 @@ function shared.run(event)
   end
    if event == EVT_VIRTUAL_PREV_PAGE then -- bouton menu 
  playTone(1200, 120,5) -- play tone
-    shared.changeScreen(12)
+    shared.changeScreen(15)
   end
   
  if event == EVT_VIRTUAL_MENU_LONG then -- bouton menu 
@@ -338,6 +338,6 @@ lcd.drawLine(127,5,127,7, SOLID, FORCE)
   
   
   -- page:
-lcd.drawNumber(123, 56,"8", 0+INVERS) -- texte numero page
+lcd.drawNumber(123, 56,"9", 0+INVERS) -- texte numero page
 
 end

@@ -71,7 +71,7 @@ lcd.drawText(1, 44,   "Br"  , SMLSIZE+INVERS)
 ---- touche bascule entre ecran -----------------
  if event == EVT_VIRTUAL_NEXT_PAGE then -- bouton menu 
  playTone(1200, 120,5) -- play tone
-    shared.changeScreen(10)
+    shared.changeScreen(15)
   end
    if event == EVT_VIRTUAL_PREV_PAGE then -- bouton menu 
  playTone(1200, 120,5) -- play tone

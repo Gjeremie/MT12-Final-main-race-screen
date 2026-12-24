@@ -95,5 +95,5 @@ for i = 1, #items do
 
 
 -- page:
-lcd.drawNumber(118, 56, 10, 0+INVERS)
+lcd.drawNumber(118, 56, 11, 0+INVERS)
 end
