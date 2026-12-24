@@ -8,10 +8,10 @@ local shared = ...
 --   0 a 54 valeur, 55 = +55, 56 = +110, 60 a 85 numero du reglage, 90 a 99 etat
 
 local noms = {
-"Run Mode","Max Fwd","Max Rev","Cutoff V","ESC Temp","BEC Volt","Rotation",
-"Thr Rate","Neutral","Init Force","Coast","PWM Freq","Soft Value","Soft Range",
-"Drag Brake","Max Brake","Brake Rate","Brake Freq","Boost Tim","Boost Activ",
-"Boost Start","Boost End","Turbo Tim","Turbo Delay","Turbo Inc","Turbo Dec"
+"1A Run Mode","1B Max Fwd","1C Max Rev","1D Cutoff V","1E ESC Temp","1F BEC Volt","1G Rotation",
+"2A Thr Rate","2B Neutral","2C Init Force","2D Coast","2E PWM Freq","2F Soft Value","2G Soft Range",
+"3A Drag Brake","3B Max Brake","3C Brake Rate","3D Brake Freq","4A Boost Tim","4B Boost Activ",
+"4C Boost Start","4D Boost End","5A Turbo Tim","5B Turbo Delay","5C Turbo Inc","5D Turbo Dec"
 }
 local NB = #noms -- 26 reglages
 
