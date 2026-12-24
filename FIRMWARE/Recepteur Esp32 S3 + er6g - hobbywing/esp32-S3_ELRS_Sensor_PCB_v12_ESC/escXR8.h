@@ -19,9 +19,8 @@
 #define CH6_PILOTAGE 12
 #define CH6_REGLAGE  16
 #define CH6_VUE      18   // 18 a 47 : reglage 1 a 30
-#define CH6_VALIDE   52
-#define CH6_SEPARE   56   // preset : debut et separation entre deux valeurs
-#define CH6_APPLIQUE 60   // preset : ecrire les valeurs recues
+#define CH6_SEPARE   56   // envoi (une modif ou un preset) : debut et separation entre deux valeurs
+#define CH6_APPLIQUE 60   // envoi : ecrire les valeurs recues
 
 // valeurs speciales de "retour"
 #define ETAT_LECTURE      90
@@ -49,7 +48,7 @@ volatile bool escEssai = false;       // une entree en reglage a deja ete tentee
 volatile bool escMoteurTourne = false;
 volatile bool escEcrire = false;      // ecriture demandee
 volatile int  escNouv[30];            // nouvelles valeurs (-1 = inchange)
-volatile bool escCollecte = false;    // reception d'un preset en cours
+volatile bool escCollecte = false;    // reception de valeurs en cours (une modif ou un preset)
 volatile int  escDernier = -1;        // dernier reglage recu du preset
 volatile int  escDernierCode = 0;
 volatile int  escStatut = 0;          // etat a envoyer (0 = aucun)
@@ -345,6 +344,9 @@ void escTask(void *pvParameters) {
               construitProfil(profil);
               ok = ecritProfil(profil);
             } else escValeursOk = false;     // repasser par "pilotage" pour relire
+            // nouvel echec : l'ESC a pu enregistrer quand meme. Sans relecture, l'ecriture suivante
+            // pourrait remettre d'anciennes valeurs.
+            if (!ok && escValeursOk && !lire()) escValeursOk = false;
           }
           if (ok) memcpy(donnees + 0x30, profil, 64);
         }
@@ -432,16 +434,8 @@ void escRadio(int ch6_us, int ch12_us, bool liaison) {
       escCollecte = false;
       escEcrire = true;
     }
-  } else if (c6 == CH6_VALIDE && avant >= CH6_VUE && avant < CH6_VUE + 30) {
-    int num = avant - CH6_VUE;
-    int val = valeurDepuisCode(num, c12);
-    if (val >= 0 && escValeursOk && !escEcrire) {
-      for (int i = 0; i < 30; i++) escNouv[i] = -1;
-      escNouv[num] = val;
-      escEcrire = true;
-    }
   }
-  avant = c6;                             // une seule ecriture par validation
+  avant = c6;
 }
 
 // valeur du reglage -> 1 ou 3 symboles (0 a 55) pour "retour"

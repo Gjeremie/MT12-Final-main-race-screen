@@ -45,9 +45,8 @@ local listes = {
 local PILOTAGE = 12   -- offset 40 = valeur d'origine du mixage CH6
 local REGLAGE  = 16   -- mode reglage, curseur sur MODE
 local VUE      = 18   -- 18 a 47 : reglage 1 a 30 selectionne
-local VALIDE   = 52   -- ecrire la valeur CH12
-local SEPARE   = 56   -- APPLY : debut et separation entre deux valeurs
-local APPLIQUE = 60   -- APPLY : ecrire les valeurs recues
+local SEPARE   = 56   -- envoi : debut et separation entre deux valeurs
+local APPLIQUE = 60   -- envoi : ecrire les valeurs recues
 
 local actif = false   -- true = ESC en mode reglage
 local choix = false   -- texte affiche : true = reglage, false = pilotage
@@ -61,11 +60,7 @@ local idx = nil       -- reglage annonce par l'ESP32
 local etat = nil      -- etat ESP32 (90 a 97)
 local hors = false    -- la valeur est hors plage CH12
 local brut = nil      -- valeur recue, pas encore confirmee
-local attente = 0     -- >0 : ecriture demandee, attente de l'ESP32
-local sansRep = 0
 local pret = false    -- true quand les valeurs de la 1ere page sont recues
-local ecrit = nil     -- reglage et valeur en cours d'ecriture
-local ecritVal = 0
 
 -- envoie une des 64 positions sur une voie (meme methode que 0-M6)
 local function offsetCode(code)
@@ -237,10 +232,14 @@ local function affiche(msg)
   infoFin = getTime() + 200
 end
 
--- ============== APPLY : envoi d'un preset a l'ESP32 ==============
--- on n'envoie que les valeurs differentes ; l'ESP32 renvoie chacune pour controle,
--- puis ecrit l'ESC en une seule fois
+-- ============== ENVOI de valeurs a l'ESP32 (une modif, ou un preset avec APPLY) ==============
+-- l'ESP32 renvoie chaque valeur pour controle avant d'ecrire l'ESC : une valeur mal recue
+-- n'est jamais ecrite (message "ECHEC envoi")
 local envoiP = nil    -- envoi en cours
+
+local function demarreEnvoi(liste)
+  envoiP = {liste = liste, k = 1, phase = "debut", t = getTime(), vu = false, ch12 = 90}
+end
 
 local function demarreApply()
   local liste = {}
@@ -255,7 +254,7 @@ local function demarreApply()
     affiche("deja OK")
     return
   end
-  envoiP = {liste = liste, k = 1, phase = "debut", t = getTime(), vu = false, ch12 = 90}
+  demarreEnvoi(liste)
 end
 
 local function phase(p)
@@ -372,24 +371,6 @@ function shared.run(event)
     lecture()
   end
 
----- ecriture confirmee : afficher la nouvelle valeur sans attendre ----
-  if etat == 92 and ecrit then
-    vals[ecrit] = ecritVal
-    ecrit = nil
-  elseif etat == 94 then
-    ecrit = nil
-  end
-
----- attente de prise en compte d'une ecriture ----
-  if attente > 0 then
-    if etat == 91 or etat == 92 or etat == 94 then
-      attente = 0
-    elseif getTime() - attente > 300 then -- 3 s sans reponse
-      attente = 0
-      sansRep = getTime()
-    end
-  end
-
 ---- boutons ----
   -- 1 s sans rotary apres l'entree, pour que l'ESP32 voie bien le code "reglage"
   if actif and rot == 0 and not modif and getTime() - entree < 100 then
@@ -401,7 +382,7 @@ function shared.run(event)
   if event == EVT_VIRTUAL_PREV then pas = -1 end
   local num = rot - 3   -- numero du reglage selectionne (1 a 30)
 
-  if attente == 0 and not envoiP then
+  if not envoiP then
     if apercu then
       if pas ~= 0 then
         local r = math.max(0, math.min(31, cur + pas))
@@ -468,7 +449,6 @@ function shared.run(event)
           actif = choix
           entree = getTime()
           vals = {}
-          ecrit = nil
           pret = false
           idx = nil
           brut = nil
@@ -498,10 +478,7 @@ function shared.run(event)
         playTone(1200, 120,5) -- play tone
         modif = false
         if valeur ~= vals[num] then
-          envoie(11, offsetCode(codeValeur(num, valeur)))
-          attente = getTime()
-          ecrit = num
-          ecritVal = valeur
+          demarreEnvoi({{i = num, v = valeur, code = codeValeur(num, valeur)}})
         end
       end
     end
@@ -514,10 +491,7 @@ function shared.run(event)
   if envoiP then
     code, off12 = gereApply()
   elseif actif then
-    if attente > 0 then
-      code = VALIDE
-      off12 = nil
-    elseif not apercu and num >= 1 then
+    if not apercu and num >= 1 then
       code = VUE + num - 1
       if modif then off12 = offsetCode(codeValeur(num, valeur)) end
     else
@@ -525,7 +499,7 @@ function shared.run(event)
     end
   end
   envoie(5, offsetCode(code))
-  if off12 then envoie(11, off12) end
+  envoie(11, off12)
 
 ---- affichage ----
   lcd.drawText(1, 1, "REGLAGE ESC                           " , 0+INVERS) -- TITRE
@@ -537,7 +511,6 @@ function shared.run(event)
 
   local msg = messages[etat]
   if actif and not pret and not msg and (idx or next(vals)) then msg = "lecture..." end
-  if getTime() - sansRep < 200 then msg = "pas de rep" end
   if getTime() < infoFin then msg = info end
   if envoiP and envoiP.phase ~= "ecriture" then
     msg = "envoi " .. envoiP.k .. "/" .. #envoiP.liste
@@ -592,9 +565,12 @@ function shared.run(event)
           local f = SMLSIZE
           local v = pret and vals[i] or nil
           if i == num then
-            if modif or attente > 0 then
+            if modif then
               f = SMLSIZE + INVERS
               v = valeur
+            elseif envoiP and #envoiP.liste == 1 and envoiP.liste[1].i == i then
+              f = SMLSIZE + INVERS
+              v = envoiP.liste[1].v
             else
               fn = SMLSIZE + INVERS
             end
