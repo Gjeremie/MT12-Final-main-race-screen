@@ -83,7 +83,10 @@ Channels viewer <br>
 
 ![Main screen](51.png) <br>  <br><br>
 
-# *ESP32 S3*
+# *PCB*
+
+ PCB for Receiver EPW6 <br>
+ ![Main screen](PCB.png) <br>
 
 ESP32 S3 PCB for Receiver ER6G <br>
  ![Main screen](00.JPG) <br>
