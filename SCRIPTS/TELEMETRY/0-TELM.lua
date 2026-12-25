@@ -6,24 +6,24 @@
 -- Screen Manager
 local shared = { }   
 shared.screens = {
-"/SCRIPTS/TELEMETRY/0-M1S.lua", -- screen 1
-  "/SCRIPTS/TELEMETRY/0-M11.lua", -- screen 2
-  "/SCRIPTS/TELEMETRY/0-M2.lua", -- screen 3
-  "/SCRIPTS/TELEMETRY/0-M3.lua", -- screen 4
-  "/SCRIPTS/TELEMETRY/0-M4S.lua", -- screen 5
-  "/SCRIPTS/TELEMETRY/0-M4.lua", -- screen 6
-  "/SCRIPTS/TELEMETRY/0-M5.lua", -- screen 7
-  "/SCRIPTS/TELEMETRY/0-M6.lua", -- screen 8
-  "/SCRIPTS/TELEMETRY/0-M7.lua", -- screen 9
-  "/SCRIPTS/TELEMETRY/0-M8.lua", -- screen 10
-  "/SCRIPTS/TELEMETRY/0-M9.lua", -- screen 11
-  "/SCRIPTS/TELEMETRY/0-M12.lua", -- screen 12
-  "/SCRIPTS/TELEMETRY/0-M13.lua", -- screen 13
-  "/SCRIPTS/TELEMETRY/0-M71.lua", -- screen 14
-  "/SCRIPTS/TELEMETRY/0-M72.lua", -- screen 15
-  "/SCRIPTS/TELEMETRY/0-M91.lua", --  screen 16
-  "/SCRIPTS/TELEMETRY/0-M10.lua", --  screen 17
-    "/SCRIPTS/TELEMETRY/0-M73.lua" --  screen 18
+"/SCRIPTS/TELEMETRY/0-M1S.lua", -- screen 1 : intermediaire accueil 
+  "/SCRIPTS/TELEMETRY/0-M11.lua", -- screen 2 : pilotage telem 1
+  "/SCRIPTS/TELEMETRY/0-M2.lua", -- screen 3 : lap et log
+  "/SCRIPTS/TELEMETRY/0-M3.lua", -- screen 4 : memory setup 
+  "/SCRIPTS/TELEMETRY/0-M4S.lua", -- screen 5 : intermediaire config
+  "/SCRIPTS/TELEMETRY/0-M4.lua", -- screen 6 : lap timer
+  "/SCRIPTS/TELEMETRY/0-M5.lua", -- screen 7 : config 1
+  "/SCRIPTS/TELEMETRY/0-M6.lua", -- screen 8 : config 2
+  "/SCRIPTS/TELEMETRY/0-M7.lua", -- screen 9 : log viewer
+  "/SCRIPTS/TELEMETRY/0-M8.lua", -- screen 10 : help 1
+  "/SCRIPTS/TELEMETRY/0-M9.lua", -- screen 11 : help 2
+  "/SCRIPTS/TELEMETRY/0-M12.lua", -- screen 12 : pilotage telem 2
+  "/SCRIPTS/TELEMETRY/0-M13.lua", -- screen 13 : pilotage telem 3
+  "/SCRIPTS/TELEMETRY/0-M71.lua", -- screen 14 : session gps
+  "/SCRIPTS/TELEMETRY/0-M72.lua", -- screen 15 : channel
+  "/SCRIPTS/TELEMETRY/0-M91.lua", --  screen 16 : notes
+  "/SCRIPTS/TELEMETRY/0-M10.lua", --  screen 17 : model select
+    "/SCRIPTS/TELEMETRY/0-M73.lua" --  screen 18 : reglage esc
 }
 
 
