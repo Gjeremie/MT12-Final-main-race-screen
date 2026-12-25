@@ -6,14 +6,19 @@ Main Telemetry script for the MT12 <br>
 With EdgeTX 2.11 Firmware to Flash (MT12 and receiver ER6G) <br>
 With ESP32 S3 firmware and GERBER files <br><br>
 
-### ER6G ELRS settings
+### ELRS settings
 
+GENERAL<br>
 - Rate: 500 Hz   (sans le F ou D)<br>
 - Switch mode:  Wide<br>
 - Telem ratio : 1/2<br>
 - Power : dynamic avec max 250mw <br><br>
 
-![ER6](Config-ER6.JPG) <br><br>
+RADIOMASTER ER6G<br>
+![ER6](Config-ER6.JPG) <br>
+
+HAPPYMODEL EPW6 <br>
+![ER6](52.jpg) <br><br>
 
 ### HARDWARE
 - Gps for auto lap timer <br>
