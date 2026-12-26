@@ -1,5 +1,14 @@
 local shared = ...
 
+local function ico_note() -- icone du bandeau
+  lcd.drawFilledRectangle(119, 7, 1, 1, ERASE)
+  lcd.drawFilledRectangle(121, 4, 2, 2, ERASE)
+  lcd.drawFilledRectangle(123, 2, 2, 2, ERASE)
+  lcd.drawFilledRectangle(120, 5, 2, 2, ERASE)
+  lcd.drawFilledRectangle(122, 3, 2, 2, ERASE)
+  lcd.drawFilledRectangle(124, 1, 2, 2, ERASE)
+end
+
 -- Configuration du fichier
 local fich1 = "/NOTES/" .. string.sub(model.getInfo().name, 1, 1) .. "-note.txt"
 
@@ -100,6 +109,11 @@ function shared.run(event)
 
     -- Affichage
     lcd.drawText(1, 1, "NOTES                                   " , 0+INVERS)
+
+
+ ico_note() -- icone du bandeau
+  
+
 
     for i = 0, MAX_LIGNES_ECRAN - 1 do
         local idx = math.floor(ligneDepart) + i
