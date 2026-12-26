@@ -1,6 +1,18 @@
 local shared = ...
 
 
+local function ico_engrenage() -- icone du bandeau
+  lcd.drawFilledRectangle(120, 2, 5, 3, ERASE)
+  lcd.drawFilledRectangle(123, 1, 1, 7, ERASE)
+  lcd.drawFilledRectangle(121, 1, 1, 7, ERASE)
+  lcd.drawFilledRectangle(121, 2, 3, 3, FORCE)
+  lcd.drawFilledRectangle(119, 5, 7, 1, ERASE)
+  lcd.drawFilledRectangle(119, 3, 7, 1, ERASE)
+  lcd.drawFilledRectangle(120, 5, 5, 2, ERASE)
+  lcd.drawFilledRectangle(120, 2, 5, 2, ERASE)
+  lcd.drawFilledRectangle(122, 3, 1, 3, FORCE)
+end
+
 local rot = 1 -- numero item a modifier (commande par rotary)
 local modif = 0 --   =0 si pas mode modif et =valeur de rot si modif de cet item 
 local rebound = 0 -- anti rebond Enter key
@@ -90,6 +102,10 @@ function shared.run(event)
 lcd.drawText(1, 1, "CONFIGURATION                   " , 0+INVERS) -- TITRE
   
   
+ico_engrenage() -- icone du bandeau
+  
+
+
 
 --- code -----
 if (modif == 0) then -- si mode choix item ====================
