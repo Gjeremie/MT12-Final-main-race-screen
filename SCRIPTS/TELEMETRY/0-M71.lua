@@ -1,5 +1,12 @@
 local shared = ...
 
+local function ico_repere() -- icone du bandeau
+  lcd.drawFilledRectangle(122, 1, 1, 7, ERASE)
+  lcd.drawFilledRectangle(120, 2, 5, 3, ERASE)
+  lcd.drawFilledRectangle(121, 1, 3, 6, ERASE)
+  lcd.drawFilledRectangle(122, 3, 1, 1, FORCE)
+end
+
 --------------------------------------------------
 -- Fichier et constantes
 --------------------------------------------------
@@ -146,6 +153,10 @@ function shared.run(event)
   
   
   lcd.drawText(1, 1, "EDITEUR GPS SESSIONS                  ", INVERS)
+
+
+ ico_repere() -- icone du bandeau
+  
 
   -- Ajustement du défilement
   if selLine < firstLine then
