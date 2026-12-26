@@ -1,6 +1,13 @@
 local shared = ...
   
   
+local function ico_curseurs() -- icone du bandeau
+  lcd.drawFilledRectangle(123, 5, 3, 1, ERASE)
+  lcd.drawFilledRectangle(119, 2, 3, 1, ERASE)
+  lcd.drawFilledRectangle(124, 1, 1, 7, ERASE)
+  lcd.drawFilledRectangle(120, 1, 1, 7, ERASE)
+end
+
   local function channel(y,ch) -- dessin channel
   
   lcd.drawText(1+12, y-3,   "CH" .. ch+1 , SMLSIZE+INVERS)  
@@ -42,6 +49,10 @@ function shared.run(event)
 --  titre
   lcd.drawText(1, 1, "CHANNELS                                   ", INVERS)
 
+
+ico_curseurs() -- icone du bandeau
+  
+  
 
 -- valeur us channels
 
