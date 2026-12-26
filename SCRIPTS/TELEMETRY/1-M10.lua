@@ -1,5 +1,14 @@
 local shared = ...
 
+local function ico_voiture() -- icone du bandeau
+  lcd.drawFilledRectangle(119, 3, 5, 1, ERASE)
+  lcd.drawFilledRectangle(118, 4, 7, 3, ERASE)
+  lcd.drawFilledRectangle(120, 1, 3, 7, FORCE)
+  lcd.drawFilledRectangle(119, 2, 4, 2, ERASE)
+  lcd.drawFilledRectangle(120, 3, 2, 5, FORCE)
+  lcd.drawFilledRectangle(117, 4, 9, 2, ERASE)
+end
+
 local items = {
   "0-XB8",
   "1-GLR",
@@ -93,6 +102,9 @@ for i = 1, #items do
     -- Affichage
     lcd.drawText(1, 1, "MODEL SELECT                                   " , 0+INVERS)
 
+
+ico_voiture() -- icone du bandeau
+  
 
 -- page:
 lcd.drawNumber(118, 56, 11, 0+INVERS)
