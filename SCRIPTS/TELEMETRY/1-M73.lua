@@ -1,5 +1,13 @@
 local shared = ...
 
+
+local function ico_cle() -- icone du bandeau
+  lcd.drawFilledRectangle(120, 1, 5, 5, ERASE)
+  lcd.drawFilledRectangle(121, 1, 3, 7, ERASE)
+  lcd.drawFilledRectangle(119, 2, 7, 3, ERASE)
+  lcd.drawFilledRectangle(121, 1, 3, 3, FORCE)
+end
+
 -- ============== REGLAGE ESC Hobbywing Mini28 ==============
 -- CH6  = mode pilotage / reglage + reglage selectionne
 -- CH12 = valeur a ecrire sur l'ESC (valeurs 64 a 114 : autre separateur CH6)
@@ -478,7 +486,12 @@ function shared.run(event)
   envoie(11, off12)
 
 ---- affichage ----
-  lcd.drawText(1, 1, "REGLAGE ESC                           " , 0+INVERS) -- TITRE
+  lcd.drawText(1, 1, "REGLAGE ESC   MINI 28                          " , 0+INVERS) -- TITRE
+
+
+ ico_cle() -- icone du bandeau
+  
+
 
   -- afficher la liste d'un coup, quand les 5 premieres valeurs sont la
   if actif and not pret then
