@@ -1,5 +1,16 @@
 local shared = ...
 
+
+local function ico_chrono() -- icone du bandeau
+  lcd.drawFilledRectangle(121, 1, 1, 1, ERASE)
+  lcd.drawFilledRectangle(125, 4, 1, 3, ERASE)
+  lcd.drawFilledRectangle(119, 4, 1, 3, ERASE)
+  lcd.drawFilledRectangle(120, 7, 5, 1, ERASE)
+  lcd.drawFilledRectangle(122, 1, 2, 5, ERASE)
+  lcd.drawFilledRectangle(123, 2, 2, 3, FORCE)
+  lcd.drawFilledRectangle(120, 3, 5, 1, ERASE)
+end
+
 local valeur = 0 -- valeur en cour de modif
 
 local fich2 = "/SCRIPTS/TELEMETRY/" .. string.sub(model.getInfo().name,1,1) .. "-timr.txt"
@@ -267,6 +278,7 @@ end
     
 lcd.drawText(1, 1, "LAP TIMER                                " , 0+INVERS) -- TITRE
   
+ico_chrono() -- icone du bandeau
 
   
 
