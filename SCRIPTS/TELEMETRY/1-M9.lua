@@ -1,6 +1,16 @@
 local shared = ...
 
 
+local function ico_aide() -- icone du bandeau
+  lcd.drawFilledRectangle(121, 1, 3, 7, ERASE)
+  lcd.drawFilledRectangle(120, 2, 5, 5, ERASE)
+  lcd.drawFilledRectangle(119, 3, 7, 3, ERASE)
+  lcd.drawFilledRectangle(121, 2, 3, 1, FORCE)
+  lcd.drawFilledRectangle(123, 3, 1, 1, FORCE)
+  lcd.drawFilledRectangle(122, 4, 1, 1, FORCE)
+  lcd.drawFilledRectangle(122, 6, 1, 1, FORCE)
+end
+
 local rot = 2 -- numero item a modifier (commande par rotary)
   
   
@@ -254,6 +264,7 @@ lcd.drawText(1, 38, "chaque model" , SMLSIZE)
 end  
 
 
+ico_aide() -- icone du bandeau
   
   
   -- page:
