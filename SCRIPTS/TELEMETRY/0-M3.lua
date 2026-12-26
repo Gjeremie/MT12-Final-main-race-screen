@@ -1,5 +1,11 @@
 local shared = ...
 
+local function ico_disquette() -- icone du bandeau
+  lcd.drawFilledRectangle(119, 1, 7, 7, ERASE)  
+lcd.drawFilledRectangle(125, 1, 1, 1, FORCE)  
+lcd.drawFilledRectangle(120, 5, 5, 3, FORCE)  
+end
+
 local fich2 = "/SCRIPTS/TELEMETRY/" .. string.sub(model.getInfo().name,1,1) .. "-mem.txt"
 local carac = 1
 local edit = 1
@@ -154,7 +160,7 @@ end
   end
 
 lcd.drawText(1, 1, "MEMOIRE SETUP                    " , 0+INVERS) -- TITRE
-
+ico_disquette() -- icone du bandeau
 
 -- icone dossier flight mode
 lcd.drawLine(4,28,6,28, SOLID, FORCE) 
