@@ -509,7 +509,7 @@ function shared.run(event)
   envoie(11, off12)
 
 ---- affichage ----
-  lcd.drawText(1, 1, "REGLAGE ESC   XR8 Plus G2S                           " , 0+INVERS) -- TITRE
+  lcd.drawText(1, 1, "REGLAGE ESC  XR8+ G2S                           " , 0+INVERS) -- TITRE
 
  ico_cle() -- icone du bandeau
   

@@ -3,7 +3,7 @@ local shared = ...
 local function ico_disquette() -- icone du bandeau
   lcd.drawFilledRectangle(119, 1, 7, 7, ERASE)  
 lcd.drawFilledRectangle(125, 1, 1, 1, FORCE)  
-lcd.drawFilledRectangle(120, 5, 5, 3, FORCE)  
+lcd.drawFilledRectangle(120, 5, 5, 2, FORCE)  
 end
 
 local fich2 = "/SCRIPTS/TELEMETRY/" .. string.sub(model.getInfo().name,1,1) .. "-mem.txt"

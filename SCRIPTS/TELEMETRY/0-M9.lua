@@ -199,7 +199,7 @@ end
 
 
 if rot == 12 then -- PAGE 	  
-	lcd.drawText(1, 1, "PAGE 5: configuration 1                   " , 0+INVERS) -- TITRE  
+	lcd.drawText(1, 1, "PAGE 5: config. 1                         " , 0+INVERS) -- TITRE  
   
   
     lcd.drawText(1, 11, "Thr Speed point" , SMLSIZE+INVERS) -- texte fond noir
@@ -217,7 +217,7 @@ lcd.drawText(1, 56, "Drag brake    0 = immediat" , SMLSIZE)
 end  
 
 if rot == 13 then -- PAGE 	  
-	lcd.drawText(1, 1, "PAGE 5: configuration 2                   " , 0+INVERS) -- TITRE  
+	lcd.drawText(1, 1, "PAGE 5: config. 2                         " , 0+INVERS) -- TITRE  
   
   
     lcd.drawText(1, 11, "LIMITEUR DR Bouton" , SMLSIZE+INVERS) -- texte fond noir
@@ -235,7 +235,7 @@ end
 
 
 if rot == 14 then -- PAGE 	  
-	lcd.drawText(1, 1, "PAGE 5: configuration 3                   " , 0+INVERS) -- TITRE  
+	lcd.drawText(1, 1, "PAGE 5: config. 3                         " , 0+INVERS) -- TITRE  
   
   
     lcd.drawText(1, 11, "Reglage Rapide" , SMLSIZE+INVERS) -- texte fond noir
@@ -251,7 +251,7 @@ end
 
 
 if rot == 15 then -- PAGE 	  
-	lcd.drawText(1, 1, "PAGE 5: configuration 4                   " , 0+INVERS) -- TITRE  
+	lcd.drawText(1, 1, "PAGE 5: config. 4                         " , 0+INVERS) -- TITRE  
   
       lcd.drawText(1, 11, "Courbe Th" , SMLSIZE+INVERS) -- texte fond noir
 lcd.drawText(lcd.getLastPos(), 11, " Courbe & gachette" , SMLSIZE) 
