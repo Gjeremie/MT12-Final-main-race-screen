@@ -342,6 +342,56 @@ local function gereApply()
   return ch6, ch12
 end
 
+-- ============== POPUP d'aide (affiche tant que le volant est tourne) ==============
+-- textes a remplir : "|" = retour a la ligne, 6 lignes maxi d'environ 21 caracteres
+local aide = {
+"Texte 1A|a remplir", -- 1A Run Mode
+"Texte 1B|a remplir", -- 1B Rev Force
+"Texte 1C|a remplir", -- 1C Lipo Cells
+"Texte 1D|a remplir", -- 1D Cutoff V
+"Texte 1E|a remplir", -- 1E ESC Temp
+"Texte 1F|a remplir", -- 1F Mot. Temp
+"Texte 1G|a remplir", -- 1G BEC Volt
+"Texte 1H|a remplir", -- 1H Sensor
+"Texte 1I|a remplir", -- 1I Rotation
+"Texte 1J|a remplir", -- 1J Phase A/C
+"Texte 2A|a remplir", -- 2A Thr Rate
+"Texte 2B|a remplir", -- 2B Thr Curve
+"Texte 2C|a remplir", -- 2C Neutral
+"Texte 2D|a remplir", -- 2D Init Thr
+"Texte 2E|a remplir", -- 2E Coast
+"Texte 2F|a remplir", -- 2F Drive Freq
+"Texte 2G|a remplir", -- 2G Softening
+"Texte 2H|a remplir", -- 2H Soft Range
+"Texte 2I|a remplir", -- 2I RPM Limit
+"Texte 3A|a remplir", -- 3A Drag Brake
+"Texte 3B|a remplir", -- 3B Max Brake
+"Texte 3C|a remplir", -- 3C Init Brake
+"Texte 3D|a remplir", -- 3D Brake Rate
+"Texte 3E|a remplir", -- 3E Brk Curve
+"Texte 3F|a remplir", -- 3F Brake Freq
+"Texte 4A|a remplir", -- 4A Boost Tim
+"Texte 5A|a remplir", -- 5A Turbo Tim
+"Texte 5B|a remplir", -- 5B Turbo Dly
+"Texte 5C|a remplir", -- 5C Turbo Inc
+"Texte 5D|a remplir", -- 5D Turbo Dec
+}
+local SEUIL_VOLANT = 150 -- course du volant (0 a 1024) a partir de laquelle le popup s'affiche
+
+local function popup(i)
+  lcd.drawFilledRectangle(16, 10, 112, 54, ERASE) -- ligne blanche autour
+  lcd.drawFilledRectangle(17, 11, 111, 53, FORCE) -- cadre noir
+  lcd.drawFilledRectangle(18, 12, 109, 51, ERASE) -- fond blanc
+  local x, y = 19, 13
+  local att = SMLSIZE + INVERS -- premiere ligne en inverse
+  for ligne in string.gmatch(aide[i] or "", "[^|]+") do
+    lcd.drawText(x, y, ligne, att)
+    if att ~= SMLSIZE then x, y = 20, 14 end -- les autres lignes restent 1 pixel en retrait
+    att = SMLSIZE
+    y = y + 8
+  end
+end
+
 -- ============== PAGE ==============
 -- ecran principal : rot 0 = MODE, 1 = PRESET, 2 = SAVE, 3 = VOIR, 4 a 33 = reglages
 -- apercu          : cur 0 = APPLY, 1 = RETOUR, 2 a 31 = reglages du preset
@@ -594,5 +644,14 @@ function shared.run(event)
     -- page:
     lcd.drawNumber(123, 56,"9", 0+INVERS) -- texte numero page
   end
+
+  ---- popup d'aide : en dernier pour passer par dessus la page ----
+  local item = nil -- numero de l'item sous le curseur
+  if apercu then
+    if cur >= 2 then item = cur - 1 end
+  elseif actif and rot >= 4 then
+    item = rot - 3
+  end
+  if item and math.abs(getValue('input30')) > SEUIL_VOLANT then popup(item) end -- input30 = Vol
 
 end
