@@ -38,8 +38,8 @@ function shared.run(event)
   
 	if event == EVT_VIRTUAL_NEXT then -- bouton rotary next 
     rot = rot+1 -- allez item suivant
-		if (rot >13) then -- max item
-		rot =13
+		if (rot >14) then -- max item
+		rot =14
 		else
 		 playTone(1200, 120,5) -- play tone
 		end
@@ -242,12 +242,21 @@ if rot == 12 then -- PAGE
 
 end  
 
+if rot == 13 then -- PAGE   
+	lcd.drawText(1, 1, "PAGE 8: REGLAGE ESC                       " , 0+INVERS) -- TITRE  
+  
+  
+    lcd.drawText(1, 11, "Tourner volant pour les" , SMLSIZE) -- texte fond noir
+	 lcd.drawText(1, 20, "explications Item " , SMLSIZE) -- texte fond noir
+
+	
+
+end  
 
 
 
 
-
-if rot == 13 then -- PAGE 	  
+if rot == 14 then -- PAGE 	  
 	lcd.drawText(1, 1, "NOTE: parametre MDL                   " , 0+INVERS) -- TITRE  
   
   
