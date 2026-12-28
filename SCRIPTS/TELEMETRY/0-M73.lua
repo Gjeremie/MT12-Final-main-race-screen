@@ -345,36 +345,36 @@ end
 -- ============== POPUP d'aide (affiche tant que le volant est tourne) ==============
 -- textes a remplir : "|" = retour a la ligne, 6 lignes maxi d'environ 21 caracteres
 local aide = {
-"Texte 1A|a remplir", -- 1A Run Mode
-"Texte 1B|a remplir", -- 1B Rev Force
-"Texte 1C|a remplir", -- 1C Lipo Cells
-"Texte 1D|a remplir", -- 1D Cutoff V
-"Texte 1E|a remplir", -- 1E ESC Temp
-"Texte 1F|a remplir", -- 1F Mot. Temp
-"Texte 1G|a remplir", -- 1G BEC Volt
-"Texte 1H|a remplir", -- 1H Sensor
-"Texte 1I|a remplir", -- 1I Rotation
-"Texte 1J|a remplir", -- 1J Phase A/C
-"Texte 2A|a remplir", -- 2A Thr Rate
-"Texte 2B|a remplir", -- 2B Thr Curve
-"Texte 2C|a remplir", -- 2C Neutral
-"Texte 2D|a remplir", -- 2D Init Thr
-"Texte 2E|a remplir", -- 2E Coast
-"Texte 2F|a remplir", -- 2F Drive Freq
-"Texte 2G|a remplir", -- 2G Softening
-"Texte 2H|a remplir", -- 2H Soft Range
-"Texte 2I|a remplir", -- 2I RPM Limit
-"Texte 3A|a remplir", -- 3A Drag Brake
-"Texte 3B|a remplir", -- 3B Max Brake
-"Texte 3C|a remplir", -- 3C Init Brake
-"Texte 3D|a remplir", -- 3D Brake Rate
-"Texte 3E|a remplir", -- 3E Brk Curve
-"Texte 3F|a remplir", -- 3F Brake Freq
-"Texte 4A|a remplir", -- 4A Boost Tim
-"Texte 5A|a remplir", -- 5A Turbo Tim
-"Texte 5B|a remplir", -- 5B Turbo Dly
-"Texte 5C|a remplir", -- 5C Turbo Inc
-"Texte 5D|a remplir", -- 5D Turbo Dec
+"Running mode|Forward / Brake|Forward/Reverse/Brake|Forward / Reverse",  -- 1A Run Mode
+"Max Reverse Force|Vitesse max marche|arriere",  -- 1B Rev Force
+"Lipo Cells|Auto ou nb de S|Defaut= 6S",  -- 1C Lipo Cells
+"Cutoff Voltage|Regler 19v pour lipo 6s|3.15 / cell",  -- 1D Cutoff V
+"ESC Thermal Protection|Defaut= Disabled",  -- 1E ESC Temp
+"Motor Thermal Protect.|Defaut= Disabled",  -- 1F Mot. Temp
+"BEC Voltage|De 6 a 8.4 V|Defaut= 7.4V",  -- 1G BEC Volt
+"Sensor Mode|Full Sensored|Hybrid= Sensored basse|vitesse et Sensorless|haute vitesse|Defaut= Full Sensored",  -- 1H Sensor
+"Motor Rotation|CCW / CW|Defaut= CCW",  -- 1I Rotation
+"Phase-AC Swap|Inversion fil moteur|Defaut= Disabled",  -- 1J Phase A/C
+"Throttle Rate Control|Vitesse de reaction gaz|Petit= gaz souple|Grand= gaz rapide|Defaut= 20|>25 trop dur gerer gaz",  -- 2A Thr Rate
+"Throttle Curve|Linear ou autre|Defaut= Linear",  -- 2B Thr Curve
+"Neutral Range|Defaut= 6%",  -- 2C Neutral
+"Initial Throttle Force|Defaut= 1%",  -- 2D Init Thr
+"Coast|Defaut= 0",  -- 2E Coast
+"PWM Drive Frequency|Petit= gaz agressif|Grand= gaz souple|Defaut= 12K",  -- 2F Drive Freq
+"Softening Value|Couple a bas regime|Petit= fort couple|Grand= faible couple|Defaut= 5|>25 trop mou",  -- 2G Softening
+"Softening Range|Plage softening (dans|les bas regimes (de 0%|a ... %|Defaut= 50%",  -- 2H Soft Range
+"RPM Limit|Limite RPM pour moteur|4 poles|Defaut= unlimited",  -- 2I RPM Limit
+"Drag Brake Force|Defaut= 0",  -- 3A Drag Brake
+"Max Brake Force|Force de freinage|Defaut= 98% (car a 100% |frein non lineaire trop|fort d'un coup)",  -- 3B Max Brake
+"Initial Brake Force|Defaut= 0",  -- 3C Init Brake
+"Brake Rate Control|Vitesse reaction frein|Petit= frein souple|Grand= frein rapide|Defaut= 20",  -- 3D Brake Rate
+"Brake Curve|Linear ou autre|Defaut= Linear",  -- 3E Brk Curve
+"Brake Frequency|Petit= frein fort|Grand= frein faible|Defaut= 2K",  -- 3F Brake Freq
+"Boost Timing|Timing effectif sur|toute la plage des gaz|et progressif|Defaut= 0 deg",  -- 4A Boost Tim
+"Turbo Timing|Timing qui s'applique|seulement quand gaz a |100%|Defaut= 0 deg",  -- 5A Turbo Tim
+"Turbo Delay|Delai avant activation|Turbo Timing|Defaut= 0.1s",  -- 5B Turbo Dly
+"Turbo Increase Rate|Vitesse d'activation |Turbo timing en |deg/0.1sec|Defaut= 5 deg/0.1sec",  -- 5C Turbo Inc
+"Turbo Decrease Rate|Vitesse desactivation |Turbo timing deg/0.1sec|(trop rapide= effet|frein non voulu)|Defaut= 10 deg/0.1sec"  -- 5D Turbo Dec
 }
 local SEUIL_VOLANT = 150 -- course du volant (0 a 1024) a partir de laquelle le popup s'affiche
 
