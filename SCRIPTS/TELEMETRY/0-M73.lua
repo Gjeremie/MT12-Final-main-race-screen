@@ -392,6 +392,15 @@ local function popup(i)
   end
 end
 
+-- Alerte BEC : message a la place de "lecture...", "ecriture..", etc. quand il n'y en a pas
+local function message(y, msg)
+  if msg then
+    lcd.drawText(74, y, msg, SMLSIZE)
+  elseif getValue('Bat') == 99 then -- Alerte BEC
+    lcd.drawText(74, y, "Alert ESC", SMLSIZE + INVERS + BLINK)
+  end
+end
+
 -- ============== PAGE ==============
 -- ecran principal : rot 0 = MODE, 1 = PRESET, 2 = SAVE, 3 = VOIR, 4 a 33 = reglages
 -- apercu          : cur 0 = APPLY, 1 = RETOUR, 2 a 31 = reglages du preset
@@ -580,7 +589,7 @@ function shared.run(event)
     lcd.drawText(1, 11, "APERCU PRESET " .. preset, SMLSIZE + INVERS)
     lcd.drawText(1, 20, "APPLY", cur == 0 and SMLSIZE + INVERS or SMLSIZE)
     lcd.drawText(40, 20, "RETOUR", cur == 1 and SMLSIZE + INVERS or SMLSIZE)
-    if msg then lcd.drawText(74, 20, msg, SMLSIZE) end
+    message(20, msg) -- Alerte BEC
     local page = math.floor((math.max(cur - 2, 0)) / 3)
     for l = 1, 3 do
       local i = page * 3 + l
@@ -603,7 +612,7 @@ function shared.run(event)
     end
     lcd.drawText(1, 11, "MODE:", SMLSIZE + INVERS)
     lcd.drawText(29, 11, choix and "reglage" or "pilotage", fv)
-    if msg then lcd.drawText(74, 11, msg, SMLSIZE) end
+    message(11, msg) -- Alerte BEC
 
     if actif then
       local fp = SMLSIZE

@@ -100,6 +100,11 @@ local prevValue = 0 -- pour detection timer 2 en marche
 local lastChange = 0 -- pour detection timer 2 en marche
 
 		
+-- Alerte BEC (l'ESP32 envoie Bat = 99 quand le BEC de l'ESC est revenu a 6 V)
+local becArme = true        -- Alerte BEC : pret a ouvrir 0-M73 au prochain front montant
+local becSans99 = getTime() -- Alerte BEC : dernier instant sans 99
+local becSans0 = getTime()  -- Alerte BEC : dernier instant sans "tout va bien"
+
 -- Screen Manager
 function shared.changeScreen(ecran)
   shared.current =  ecran
@@ -317,6 +322,33 @@ local function run(event)
   shared.run(event)
 end
 
+
+
+-- Alerte BEC : ouvre la page 0-M73 sur front montant de l'alerte
+local function alerteBec()
+	if shared.current == 8 then -- Alerte BEC : page CONFIGURATION, Bat y contient coeff / moyenne
+		becSans99 = getTime()
+		becSans0 = getTime()
+		return
+	end
+
+	mixOrigine(10, 100) -- Alerte BEC : hors CONFIGURATION, CH11 revient a l'origine (Bat n'est plus un coeff)
+
+	local bat, actuel = getSourceValue('Bat')
+	if bat ~= 99 or not actuel then becSans99 = getTime() end
+	-- rearmement seulement apres 3 s de Bat = 0 en pilotage (pas sur une coupure ou un reset ESP32)
+	if bat ~= 0 or not actuel or model.getMix(5, 1).offset ~= 40 then becSans0 = getTime() end
+	if getTime() - becSans0 > 300 then becArme = true end
+
+	-- jamais depuis M1S (screen 1) : on y reste tant que potars / SA ne sont pas bons
+	if becArme and shared.current ~= 1 and getTime() - becSans99 > 100 then
+		becArme = false
+		if shared.current ~= 18 then -- deja sur 0-M73 : ne pas la recharger
+			playTone(900, 400, 20) -- Alerte BEC
+			shared.changeScreen(18)
+		end
+	end
+end
 
 
 local function background()
@@ -898,6 +930,7 @@ if shared.strt == 0 then -- si premier lancement
 end
 	
 	
+	alerteBec() -- Alerte BEC
 end
 
 return { run = run, init = init, background = background}
