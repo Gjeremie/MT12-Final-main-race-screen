@@ -39,6 +39,17 @@ RunningMedian MOYrpm = RunningMedian(3); // moyenne glissante de 3 - RPM
 RunningMedian MOYlat = RunningMedian(8); // moyenne glissante de 8 - latitude
 RunningMedian MOYlon = RunningMedian(8); // moyenne glissante de 8 - longitude
 
+// Detection tension BEC : pont diviseur 20k (cote BEC) / 8k (cote GND) sur D0
+RunningMedian MOYbec = RunningMedian(10);   // Detection tension BEC : moyenne glissante de 10
+#define PIN_BEC D0                          // Detection tension BEC
+const float COEFF_BEC = 3.5;                // Detection tension BEC : (20k + 8k) / 8k, a ajuster au multimetre
+const float BEC_SEUIL = 6.5;                // Detection tension BEC : en dessous, l'ESC est revenu a 6 V
+const float BEC_MINI = 5.0;                 // Detection tension BEC : en dessous, BEC absent (ESC eteint, USB seul)
+const uint8_t RETOUR_ALERTE_BEC = 99;       // Detection tension BEC : code envoye dans "retour" (capteur Bat)
+float tensionBec = 0;                       // Detection tension BEC
+unsigned long becBasDepuis = 0;             // Detection tension BEC
+bool alerteBec = false;                     // Detection tension BEC
+
 // recup valeur channel 11 et 12 en us
 int ch6_val = 1500;  // AJOUT ESC : mode / reglage selectionne
 int ch11_val = 1500;
@@ -335,6 +346,12 @@ else HWTelemetry.processInput();
 
   if ((millis()-pulsecapa)>25) { // a faire tous les 25 ms  
 
+	  // Detection tension BEC : lecture et moyenne sur 10 valeurs, confirmee pendant 1 s
+	  MOYbec.add(analogReadMilliVolts(PIN_BEC) * COEFF_BEC / 1000.0);       // Detection tension BEC
+	  tensionBec = MOYbec.getAverage();                                     // Detection tension BEC
+	  if (tensionBec < BEC_MINI || tensionBec >= BEC_SEUIL) becBasDepuis = millis();   // Detection tension BEC
+	  alerteBec = millis() - becBasDepuis > 1000;                           // Detection tension BEC
+
 
 	  // Calcul fréquence réception Hobbywing
 
@@ -442,7 +459,7 @@ if ((millis()-datedebut2)>250) { // a faire tous les 250 ms
 	 
   // **** NOUVEAU BLOC DE RÉGLAGE ET SAUVEGARDE VIA RADIO ****
   // --- Mode 1: Modification du coefficient du courant (CH11 ~ 1000µs) ---
-  if (ch11_val >= 1040-20 && ch11_val <= 1040+20) { // offset 10
+  if (millis() > 2000 && !alerteBec && ch11_val >= 1040-20 && ch11_val <= 1040+20) { // offset 10 // Detection tension BEC : reglage bloque en alerte
 	  retour = coeff/2-450; // assigne variable retour a coeff
     long nouveau_coeff = floor(ch12_val/5.12-192.9688+0.5)+900; // Map pour offset sur mixage CH12 telco 1 a 200 == coeff de 902 a 1100
     if (nouveau_coeff != coeff) {
@@ -453,7 +470,7 @@ if ((millis()-datedebut2)>250) { // a faire tous les 250 ms
     }
   }
   // --- Mode 2: Modification de la taille de l'échantillon tension (CH11 ~ 1100µs) ---
-  else if (ch11_val >= 1090-20 && ch11_val <= 1090+20) { // offset 20
+  else if (millis() > 2000 && !alerteBec && ch11_val >= 1090-20 && ch11_val <= 1090+20) { // offset 20 // Detection tension BEC : reglage bloque en alerte
 	  retour = tailleEchantillonTension/2; // assigne variable retour a tailleEchantillonTension
     int nouvelleTaille = floor(ch12_val/5.12-192.9688+0.5); // Map pour offset sur mixage CH12 telco 1 a 200 == tailleEchantillonTension de 2 a 200
     if (nouvelleTaille != tailleEchantillonTension) {
@@ -491,6 +508,11 @@ if ((millis()-datedebut2)>250) { // a faire tous les 250 ms
 
 
 
+
+	// Detection tension BEC : alerte sauf pendant le reglage ESC (quel que soit CH11)
+	if (alerteBec && !escVeutReglage && !modeProg && escStatut == 0) {
+		retour = RETOUR_ALERTE_BEC;                                         // Detection tension BEC
+	}
 
  datedebut2=millis();
 
