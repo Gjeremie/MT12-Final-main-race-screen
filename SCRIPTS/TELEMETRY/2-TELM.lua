@@ -270,6 +270,18 @@ local function drawPage1(event)
   drawLabelBtn(39, 17, "SELECT", "ch19")
   drawLabelBtn(68, 17, "MENU", "ch20")
 
+  -- Tension batterie de la radio : pile verticale + valeur (haut, milieu)
+  -- 8.4 V = pleine, 7.2 V = vide
+  local txV = getValue("tx-voltage") or 0
+  local battLvl = clamp((txV - 7.2) / (8.4 - 7.2), 0, 1)
+  local battFill = math.floor(battLvl * 7 + 0.5)
+  lcd.drawFilledRectangle(51, 1, 3, 1, FORCE)      -- tetine
+  lcd.drawRectangle(50, 2, 5, 9, FORCE)            -- corps
+  if battFill > 0 then
+    lcd.drawFilledRectangle(51, 3 + (7 - battFill), 3, battFill, FORCE)
+  end
+  lcd.drawText(58, 3, string.format("%.1fV", txV), SMLSIZE)
+
   -- Etat logique
   if ls02 > 0 then
     lcd.drawText(20, 52, "MODE:gaz separe 50%", SMLSIZE + FORCE)
