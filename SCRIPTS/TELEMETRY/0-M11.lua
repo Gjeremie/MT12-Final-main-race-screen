@@ -855,35 +855,35 @@ end
 
 
 
-if getTime() > horl +500  then -- verif si volant et gaz pas touché depuis 5 sec
- lcd.drawText(92, 1, getDateTime().hour .. ":" .. getDateTime().min .. ":" .. getDateTime().sec .. "        "  , 0+INVERS)
+if getValue('Bat') == 99 or getTime() > horl +500 then -- Alerte BEC : ou horloge
 
- 
+  if getValue('Bat') == 99 then -- Alerte BEC
+    lcd.drawText(92, 1, "  ! ESC !      ", 0+INVERS+BLINK)
+  else
+    lcd.drawText(92, 1, getDateTime().hour .. ":" .. getDateTime().min .. ":" .. getDateTime().sec .. "        "  , 0+INVERS)
+  end
 
-    
-   lcd.drawLine(83,6,89,6, SOLID, FORCE)
-   lcd.drawLine(83,7,84,7, SOLID, FORCE)
- lcd.drawLine(83,5,84,5, SOLID, FORCE)
+  -- fond commun
+  lcd.drawLine(83,6,89,6, SOLID, FORCE)
+  lcd.drawLine(83,7,84,7, SOLID, FORCE)
+  lcd.drawLine(83,5,84,5, SOLID, FORCE)
+  lcd.drawPoint(89+16,10)
  
- lcd.drawPoint(89+16,10)
- 
- 
- 
- else
- 
- -- Valeur live throttle --
- jaugelive(105,3,Thr)
- jaugelive(105,4,Thr)
- jaugelive(105,0,gaz)
+	 else
+	 
+	 -- Valeur live throttle --
+	 jaugelive(105,3,Thr)
+	 jaugelive(105,4,Thr)
+	 jaugelive(105,0,gaz)
 
- -- Valeur live frein Arr magnet --
- jaugelive(105,1,Rbr)
- jaugelive(105,2,Rbr)
+	 -- Valeur live frein Arr magnet --
+	 jaugelive(105,1,Rbr)
+	 jaugelive(105,2,Rbr)
 
--- Valeur live steering --
-jaugelive(305,8,St)
-jaugelive(105,9,St)
-jaugelive(105,10,vol)
+	-- Valeur live steering --
+	jaugelive(305,8,St)
+	jaugelive(105,9,St)
+	jaugelive(105,10,vol)
  
 end
 

@@ -818,17 +818,19 @@ end
 
 
 
-if getTime() > horl +500  then -- verif si volant et gaz pas touché depuis 5 sec
- lcd.drawText(92, 1, getDateTime().hour .. ":" .. getDateTime().min .. ":" .. getDateTime().sec .. "        "  , 0+INVERS)
+if getValue('Bat') == 99 or getTime() > horl +500 then -- Alerte BEC : ou horloge
 
- 
+  if getValue('Bat') == 99 then -- Alerte BEC
+    lcd.drawText(92, 1, "  ! ESC !      ", 0+INVERS+BLINK)
+  else
+    lcd.drawText(92, 1, getDateTime().hour .. ":" .. getDateTime().min .. ":" .. getDateTime().sec .. "        "  , 0+INVERS)
+  end
 
-    
-   lcd.drawLine(83,6,89,6, SOLID, FORCE)
-   lcd.drawLine(83,7,84,7, SOLID, FORCE)
- lcd.drawLine(83,5,84,5, SOLID, FORCE)
- 
- lcd.drawPoint(89+16,10)
+  -- fond commun
+  lcd.drawLine(83,6,89,6, SOLID, FORCE)
+  lcd.drawLine(83,7,84,7, SOLID, FORCE)
+  lcd.drawLine(83,5,84,5, SOLID, FORCE)
+  lcd.drawPoint(89+16,10)
  
  
  
